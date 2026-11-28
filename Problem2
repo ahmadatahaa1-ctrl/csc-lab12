@@ -1,0 +1,28 @@
+def main():
+    scores = {}
+    count = 0
+    try:
+        with open("scores.txt") as file:
+            for line in file:
+                try:
+                    name, score = line.strip().split(",")
+                    scores[name] = int(score)
+                    count += 1
+                except ValueError:
+                    continue
+    except FileNotFoundError:
+        print("File not found.")
+        return
+    print(scores["Karim"])
+    print(count)
+    scores["Maya"] = 88
+    if "Nour" in scores:
+        del scores["Nour"]
+    with open("scores.txt", "w") as file:
+        for name in scores:
+            file.write(name + "," + str(scores[name]) + "\n")
+    with open("pass.txt", "w") as file:
+        for name in scores:
+            if scores[name] >= 60:
+                file.write(name + "\n")
+main()
